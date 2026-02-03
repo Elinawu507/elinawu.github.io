@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKTOX - 专业汽车膜切割解决方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #0a84ff;
+            --secondary: #ff6b00;
+            --dark: #0d1117;
+            --dark-gray: #161b22;
+            --light-gray: #c9d1d9;
+            --text: #f0f6fc;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            background: linear-gradient(135deg, #0a0c10 0%, #161b22 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--light-gray);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 产品展示 */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .products {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .product-content {
+            padding: 1.8rem;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-features i {
+            color: var(--secondary);
+        }
+
+        /* 规格表格 */
+        .specs {
+            background: var(--dark-gray);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .specs-table th {
+            background: rgba(10, 132, 255, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .specs-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, var(--secondary), #ff8c00);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #0a0c10;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid #30363d;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .specs {
+                padding: 1.5rem;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-cut"></i>
+            YK<span>TOX</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#products">产品中心</a>
+            <a href="#specs">技术规格</a>
+            <a href="#applications">应用领域</a>
+            <a href="#about">关于我们</a>
+            <a href="#contact">联系我们</a>
+        </div>
+        <a href="#contact" class="nav-cta">获取报价</a>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <h1>专业级汽车膜切割解决方案</h1>
+        <p>采用前沿切割技术，为汽车贴膜行业提供高精度、高效率的切割设备，助力您的业务实现质的飞跃。</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn-primary">
+                <i class="fas fa-eye"></i> 查看产品
+            </a>
+            <a href="#contact" class="btn-secondary">
+                <i class="fas fa-comment-dots"></i> 咨询详情
+            </a>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section class="products" id="products">
+        <h2 class="section-title">核心产品系列</h2>
+        
+        <div class="product-grid">
+            <!-- 产品1 -->
+            <div class="product-card">
+                <img src="d25234233b14be3bb3d29ebe545f6b2a.jpg" alt="YK-TOOX PPF切割机" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">YK-TOOX PPF切割机 | 旗舰型号</h3>
+                    <p>专为汽车漆面保护膜(PPF)设计的高端切割设备，集成多项创新技术，提供卓越的切割精度和稳定性。</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-bolt"></i> <strong>节能V12电机</strong> - 节能15%，效率更高，运行更安静，寿命更长</li>
+                        <li><i class="fas fa-cube"></i> <strong>稳定机器底座</strong> - 重型底座确保无振动，实现精准稳定切割</li>
+                        <li><i class="fas fa-cogs"></i> <strong>四轴NM轴承</strong> - 平稳耐磨，能够承受重负载</li>
+                        <li><i class="fas fa-sliders-h"></i> <strong>WON线性导轨</strong> - 保证平稳运动，提升切割精度</li>
+                        <li><i class="fas fa-tachometer-alt"></i> <strong>高速运行</strong> - 高切割速度显著提高工作效率</li>
+                    </ul>
+                    
+                    <div class="price-tag">$7,999</div>
+                </div>
+            </div>
+
+            <!-- 产品2 -->
+            <div class="product-card">
+                <img src="e81a140fccce79cfc9199038387b0f00.jpg" alt="T002 影刻专车专用数据" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">T002 影刻专车专用数据系统</h3>
+                    <p>先进的专车专用切割数据解决方案，覆盖全球主流车型，确保每一块膜都能完美贴合车辆曲线。</p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-database"></i> <strong>庞大车型数据库</strong> - 覆盖全球95%以上常见车型</li>
+                        <li><i class="fas fa-sync-alt"></i> <strong>持续更新</strong> - 每月新增车型数据，紧跟市场趋势</li>
+                        <li><i class="fas fa-ruler-combined"></i> <strong>毫米级精度</strong> - 确保每块膜材的精准裁切</li>
+                        <li><i class="fas fa-cloud-download-alt"></i> <strong>云数据同步</strong> - 实时获取最新切割模板</li>
+                        <li><i class="fas fa-shield-alt"></i> <strong>材料优化算法</strong> - 智能排版，减少材料浪费</li>
+                    </ul>
+                    
+                    <div class="price-tag">定制报价</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术规格 -->
+        <div class="specs" id="specs">
+            <h3 class="section-title">YK-TOOX 技术规格</h3>
+            
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>参数</th>
+                        <th>规格</th>
+                        <th>参数</th>
+                        <th>规格</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>机器尺寸</strong></td>
+                        <td>2080×2200×1030mm</td>
+                        <td><strong>包装尺寸</strong></td>
+                        <td>2050×2200×1270mm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>净重</strong></td>
+                        <td>360kg</td>
+                        <td><strong>毛重(重支架)</strong></td>
+                        <td>520kg</td>
+                    </tr>
+                    <tr>
+                        <td><strong>最大切割宽度</strong></td>
+                        <td>1689mm</td>
+                        <td><strong>最大切割速度</strong></td>
+                        <td><span style="color:#ff6b00;font-weight:bold;">800mm/s</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>刀架/刀片角度</strong></td>
+                        <td>30°, 45°, 60°</td>
+                        <td><strong>数据接口</strong></td>
+                        <td>USB, U盘兼容</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4 style="margin-top: 2rem; color: var(--primary);">适用切割材料</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">PPF漆面保护膜</span>
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">窗膜</span>
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">TINT/PET/反光膜</span>
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">改色膜/贴纸</span>
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">汽车贴花</span>
+                <span style="background: rgba(10, 132, 255, 0.2); padding: 0.5rem 1rem; border-radius: 4px;">汽车内饰装饰</span>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 107, 0, 0.1); border-radius: 8px; border-left: 4px solid var(--secondary);">
+                <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="fas fa-star"></i> 售后保障</h4>
+                <p>享受长达<strong>15个月</strong>的全面售后服务支持，包括技术指导、软件更新和优先维护。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>YKTOX 切割科技</h3>
+                <p>致力于为全球汽车贴膜行业提供最先进的切割设备与数据解决方案，推动行业技术革新。</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="#" style="color: var(--light-gray); font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: var(--light-gray); font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: var(--light-gray); font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+                    <a href="#" style="color: var(--light-gray); font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>产品系列</h3>
+                <ul class="footer-links">
+                    <li><a href="#">PPF切割机系列</a></li>
+                    <li><a href="#">窗膜切割机系列</a></li>
+                    <li><a href="#">专车专用数据系统</a></li>
+                    <li><a href="#">切割软件解决方案</a></li>
+                    <li><a href="#">配件与耗材</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone-alt"></i> +1 (888) 888-8888</li>
+                    <li><i class="fas fa-envelope"></i> sales@yktox.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 上海市浦东新区科技园</li>
+                    <li><i class="fas fa-clock"></i> 周一至周五 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 YKTOX Cutting Technology. 保留所有权利。</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">网站设计参考XPEL DAP风格 | 专为GitHub Pages优化</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if(window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(13, 17, 23, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(13, 17, 23, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
